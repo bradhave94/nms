@@ -78,9 +78,10 @@ const shortList = (row: RecipeRowView) =>
         ))}
       </p>
     )}
+  </div>
 
-    {hasBest && (
-      <div class="panel-amber best-box">
+  {hasBest && (
+    <div class="panel-amber best-box">
         {blocks.map((block) => (
           <div class="best-block">
             {block.key === 'craft' && craftHeading ? <h2 class="best-label">{craftHeading}</h2> : <p class="best-label">{block.label}</p>}
@@ -124,5 +125,4 @@ const shortList = (row: RecipeRowView) =>
         ))}
       </div>
     )}
-  </div>
 </div>
