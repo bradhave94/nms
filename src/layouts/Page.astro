@@ -296,7 +296,6 @@ const aboutInMain = mainWeight === 0 && !hasUses;
 
     <div class="item-main">
       {aboutInMain && <ItemAbout description={item.Description} facts={facts} />}
-      <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
       <ItemObtain item={item} />
       <ItemIngestorBonus item={item} />
       {showTree && <CraftingSection item={item} data={craftTree} rawItems={rawItems} isFoodItem={isFoodItem} />}
@@ -308,6 +307,7 @@ const aboutInMain = mainWeight === 0 && !hasUses;
           <RefinedToCreate itemName={item.Name} rows={view.refineInto} />
           <CookedToCreate itemName={item.Name} rows={view.cookInto} />
           <UsedToCreate item={item} tiles={view.craftWith} categories={view.craftWithCategories} />
+          <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
           {guideEntry && <ItemGuide guide={guideEntry} />}
           <ItemFaq faqQuestions={faqQuestions} />
         </>
@@ -326,6 +326,7 @@ const aboutInMain = mainWeight === 0 && !hasUses;
       <RefinedToCreate itemName={item.Name} rows={view.refineInto} />
       <CookedToCreate itemName={item.Name} rows={view.cookInto} />
       <UsedToCreate item={item} tiles={view.craftWith} categories={view.craftWithCategories} />
+      <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
       {guideEntry && <ItemGuide guide={guideEntry} />}
       <ItemFaq faqQuestions={faqQuestions} />
     </div>
