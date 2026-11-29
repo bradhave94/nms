@@ -36,7 +36,7 @@ export type ItemPageSchemaInput = {
   outputRefinedLength: number;
   outputCookedLength: number;
   dateModified: string;
-  /** The page's Best yield machine recipe ("id:qty,...>outQty"), so the summary and FAQ cite the same one. */
+  /** The page's Best yield machine recipe ("id:qty,...>outQty"), so the FAQ cites the same one. */
   bestMachineSignature?: string;
   /** The page's <title> and meta description, reused for the ItemPage node. */
   pageTitle: string;
@@ -184,30 +184,33 @@ export const buildItemPageSchema = ({
   const ingredientList =
     primaryMethod?.ingredients.map((i) => `${i.Name} x${i.Quantity}`).join(', ') ??
     rawItems.map((r) => `${r.Name} x${r.Quantity}`).join(', ');
-  const toolName = primaryMethod?.tool ?? (isFoodItem ? 'Nutrient Processor' : 'Refiner');
+  const refinerSize = (count: number) => (count >= 3 ? 'Large Refiner' : count === 2 ? 'Medium Refiner' : 'Portable Refiner');
+  const methodAction: MethodAction =
+    primaryMethod?.action ??
+    (outputCookedLength > 0 && dataLength === 0 && outputRefinedLength === 0
+      ? 'cook'
+      : outputRefinedLength > 0 && dataLength === 0
+        ? 'refine'
+        : 'craft');
+  const methodTool = !primaryMethod
+    ? (methodAction === 'cook' ? 'Nutrient Processor' : methodAction === 'refine' ? 'Refiner' : 'Crafting Menu')
+    : primaryMethod.action === 'refine'
+      ? refinerSize(primaryMethod.ingredients.length)
+      : primaryMethod.tool;
   // "Raw Materials" is the site's catalog, not what the item is: Chromatic Metal is a refined alloy.
   // Name raw materials by their in-game group instead ("a highly refined stellar metal").
   const group = typeof item.Group === 'string' ? item.Group.trim() : '';
   const kind =
     categorySingular === 'raw material' && group && !/[%{}]|-null-/i.test(group) ? group.split(':')[0].trim().toLowerCase() : categorySingular;
-  const lead = `${item.Name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind} in No Man's Sky.`;
-  const refinerSize = (count: number) => (count >= 3 ? 'Large Refiner' : count === 2 ? 'Medium Refiner' : 'Portable Refiner');
-  const outputNote = (method: Method) => (method.outputQuantity > 1 ? ` to get ${method.outputQuantity}` : '');
-  const howTo = !primaryMethod
-    ? ''
-    : primaryMethod.action === 'refine'
-      ? ` The best yield: refine ${ingredientList} in a ${refinerSize(primaryMethod.ingredients.length)}${outputNote(primaryMethod)}.`
-      : primaryMethod.action === 'cook'
-        ? ` To cook it, combine ${ingredientList} in a Nutrient Processor${outputNote(primaryMethod)}.`
-        : ` To craft it, combine ${ingredientList}${isFoodItem ? ' in a Nutrient Processor' : ''}.`;
-  // The in-game description is shown in its own "About" block, so the summary doesn't repeat it.
-  const answerSummary = `${lead}${howTo}`;
+  // The Best yield / craft / cook card already shows the recipe, so the summary is just what the item is.
+  // The in-game description is shown in its own "About" block, so the summary doesn't repeat that either.
+  const answerSummary = `${item.Name} is ${/^[aeiou]/i.test(kind) ? 'an' : 'a'} ${kind} in No Man's Sky.`;
 
   const faqQuestions: FaqQuestion[] = [];
   if (dataLength > 0 || outputRefinedLength > 0 || outputCookedLength > 0) {
     faqQuestions.push({
-      question: `How do I craft ${item.Name} in No Man's Sky?`,
-      answer: `To craft ${item.Name}, you need ${ingredientList}. Use the ${toolName} to combine them.`,
+      question: `How do I ${methodAction} ${item.Name} in No Man's Sky?`,
+      answer: `To ${methodAction} ${item.Name}, you need ${ingredientList}. Use the ${methodTool} to combine them.`,
     });
     faqQuestions.push({
       question: `What ingredients do I need for ${item.Name}?`,

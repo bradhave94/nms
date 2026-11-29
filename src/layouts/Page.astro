@@ -217,14 +217,19 @@ const guideEntry = findItemGuide(
 );
 
 const { faqQuestions, answerSummary } = schemaResult;
+// The header "See also" link is the easy-to-find guide; don't repeat the same post as a Guide card.
+const guideHref = guideEntry ? `/blog/${guideEntry.id}` : '';
+const samePath = (href: string, path: string) => href.replace(/\/+$/, '') === path.replace(/\/+$/, '');
+const showGuideCard = Boolean(guideEntry) && !relatedLinks.some((link) => samePath(link.href, guideHref));
 // The Best yield box already shows a single recipe or a one-level craft, so the open lists only
 // appear when they add something: more than one recipe, or crafted parts with their own recipes.
 const showTree = (craftTree[0]?.RequiredItems ?? []).some((part) => part.RequiredItems.length > 0);
 const refineRows = view.makeRefine.length > 1 ? view.makeRefine : [];
 const cookRows = view.makeCook.length > 1 ? view.makeCook : [];
 const showCalc = Boolean(view.craft || view.bestRefine || view.bestCook);
-// Rough height of the left column in rows. When it's short, the "uses" sections, guide and FAQ move
+// Rough height of the left column in rows. When it's short, the "uses" sections and FAQ move
 // up into it so the right column (ad, calculator, About) doesn't stand beside an empty gap.
+// Where to find and the Guide card stay at the end of the main column, before those uses lists.
 const mainWeight =
   (showTree ? 6 : 0) + Math.min(refineRows.length, 8) + Math.min(cookRows.length, 8) + (upgradeStats.length > 0 ? 3 : 0);
 const restInMain = mainWeight < 7;
@@ -302,13 +307,13 @@ const aboutInMain = mainWeight === 0 && !hasUses;
       <RefiningSection item={item} rows={refineRows} />
       <CookingSection item={item} rows={cookRows} />
       <ItemStats min={extra.NumStatsMin} max={extra.NumStatsMax} stats={upgradeStats} />
+      <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
+      {showGuideCard && guideEntry && <ItemGuide guide={guideEntry} />}
       {restInMain && (
         <>
           <RefinedToCreate itemName={item.Name} rows={view.refineInto} />
           <CookedToCreate itemName={item.Name} rows={view.cookInto} />
           <UsedToCreate item={item} tiles={view.craftWith} categories={view.craftWithCategories} />
-          <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
-          {guideEntry && <ItemGuide guide={guideEntry} />}
           <ItemFaq faqQuestions={faqQuestions} />
         </>
       )}
@@ -326,8 +331,6 @@ const aboutInMain = mainWeight === 0 && !hasUses;
       <RefinedToCreate itemName={item.Name} rows={view.refineInto} />
       <CookedToCreate itemName={item.Name} rows={view.cookInto} />
       <UsedToCreate item={item} tiles={view.craftWith} categories={view.craftWithCategories} />
-      <ItemWhereToFind itemName={item.Name} paragraphs={whereToFind} />
-      {guideEntry && <ItemGuide guide={guideEntry} />}
       <ItemFaq faqQuestions={faqQuestions} />
     </div>
   )}

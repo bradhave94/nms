@@ -14,15 +14,23 @@
 }
 .item-icon { border-radius: 14px; }
 .item-icon img { display: block; width: 70%; height: auto; max-height: 85%; object-fit: contain; }
-.item-answer { grid-column: 1 / -1; }
+.item-answer, .item-head > .best-box { grid-column: 1 / -1; }
 @media (min-width: 640px) {
   .item-head { grid-template-columns: 120px minmax(0, 1fr); }
 }
 @media (min-width: 1024px) {
-  /* the icon column takes whatever the square tile needs; the tile is as tall as the text beside it */
-  .item-head { grid-template-columns: clamp(220px, 26vw, 400px) minmax(0, 46rem); column-gap: 1.75rem; row-gap: .25rem; justify-content: start; }
-  .item-icon { grid-row: 1 / span 2; align-self: stretch; height: auto; min-height: 100%; aspect-ratio: auto; }
+  /* Icon sits beside the title, pills and summary only — not the Best yield card — at a fixed
+     square size so a long header doesn't stretch it. */
+  .item-head {
+    grid-template-columns: 180px minmax(0, 46rem);
+    column-gap: 1.75rem;
+    row-gap: .25rem;
+    justify-content: start;
+    align-items: start;
+  }
+  .item-icon { grid-row: 1 / span 2; align-self: start; width: 100%; aspect-ratio: 1; height: auto; }
   .item-answer { grid-column: 2; }
+  .item-head > .best-box { grid-column: 2; }
 }
 
 .item-pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
