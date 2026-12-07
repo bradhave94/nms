@@ -1,6 +1,6 @@
 ---
-title: "Gravitino Coil NMS: Blueprint, Recipe & Gravitino Balls"
-description: "Gravitino Coil blueprint: 520 Nanites from Iteration: Eos. Craft it from 3 Magnetic Resonators, 1 Gravitino Ball and 50 Chromatic Metal, then haul scrap waste."
+title: "Gravitino Coil NMS: How to Get It and Haul Scrap"
+description: "How to get the Gravitino Coil in No Man's Sky: buy the blueprint from Iteration: Eos for 520 Nanites, then use it to magnetize industrial waste on scrap worlds."
 pubDate: 2026-03-20
 updatedDate: 2026-10-19
 heroImage: "/images/blog/gravitino-coil.webp"
