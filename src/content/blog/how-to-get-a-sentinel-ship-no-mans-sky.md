@@ -1,5 +1,5 @@
 ---
-title: "How to Get a Sentinel Ship (Interceptor) in No Man's Sky"
+title: "Sentinel Interceptor NMS: How to Find and Repair It"
 description: "Find a crashed Sentinel Interceptor on a dissonant planet, repair its Pilot Interface and keep its Radiant Shard tech fuelled. Every step and recipe."
 pubDate: 2026-09-15
 updatedDate: 2026-10-24

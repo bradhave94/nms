@@ -1,6 +1,6 @@
 ---
-title: "How to Fish in No Man's Sky: Get the Fishing Rig & Bait"
-description: "Buy the Fishing Rig blueprint from Iteration Eos for 1 Nanite, craft it, install it on your Multi-Tool, then bait the line and cast into water to start."
+title: "NMS Fishing Guide: How to Fish, Bait and Enormous Fish"
+description: "How to fish in No Man's Sky: buy the Fishing Rig for 1 Nanite, bait the line, and catch colossal (enormous) and legendary fish in deep water of 50u or more."
 pubDate: 2024-12-20
 updatedDate: 2026-11-25
 heroImage: "/images/blog/fishing-guide.webp"
