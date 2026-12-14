@@ -355,7 +355,57 @@ const ITEM_META_OVERRIDES: Record<string, ItemMetaOverride> = {
 		relatedLinks: [
 			{ label: 'Gravitino Coil guide', href: '/blog/gravitino-coil-guide-no-mans-sky/' },
 			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
 			{ label: 'Gravitino Ball', href: '/curiosities/GRAVBALL/' },
+		],
+	},
+	// Remnant redux, 2026-12-14. Links only.
+	VAULT_TORSO: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	VAULT_ARMOUR: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	VAULT_LEGS: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	VAULT_GLOVES: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	VAULT_BOOTS: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	TRUCK_PAINT03: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	TRUCK_CAB03: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
+		],
+	},
+	TRUCK_WHEELS08: {
+		relatedLinks: [
+			{ label: 'Remnant redux rewards and milestones', href: '/blog/nms-remnant-expedition-rewards-redux/' },
+			{ label: 'Holiday expeditions 2026', href: '/blog/nms-holiday-expeditions-2026/' },
 		],
 	},
 	EXPD_SHIP23A: {

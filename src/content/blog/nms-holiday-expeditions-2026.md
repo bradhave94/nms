@@ -16,6 +16,8 @@ featured: false
 relatedLinks:
   - label: "All expeditions and rewards"
     href: "/expeditions/"
+  - label: "Remnant redux rewards and milestones"
+    href: "/blog/nms-remnant-expedition-rewards-redux/"
   - label: "Expedition 23 recap"
     href: "/blog/nms-expedition-23-our-journey-continues/"
   - label: "Swarm expedition guide"
@@ -39,7 +41,7 @@ faqs:
     answer: "The patch that shipped with the holiday announcement fixes Corvette tech getting shuffled or lost on a galaxy warp, several Gravitino Coil and Colossus cargo bugs, seating and wall-module problems in the Vantage-Class cockpit, and Wonder records from a primary save counting toward expedition milestones. It also adds AMD FSR upscaling on PC, an interaction on the commemorative Weaver core in the Space Anomaly, and a gameplay rebalance for the remixed expeditions. A follow-up, 7.15.1, fixes a Steam Deck crash."
 ---
 
-Hello Games is bringing four expeditions back for the holidays, remixed into shorter runs. The NMS holiday expeditions 2026 start today with Aquarius, then [Remnant](/blog/gravitino-coil-guide-no-mans-sky/), [Our Journey Continues](/blog/nms-expedition-23-our-journey-continues/), and [The Swarm](/blog/nms-swarm-expedition-guide/), each for two weeks, through 20 January 2027. If you missed the limited rewards the first time, the [deep-sea diving suit](/other/EXPD_S15_ARMOUR/), the [heirloom set](/other/VAULT_TORSO/), the [diplodocus companion](/other/EXPD_EGG_23/), the golden [Rasamama S36](/starships/EXPD_SHIP23A/), or the [Direwasp armour](/other/SWARM_TORSO/), this is another chance.
+Hello Games is bringing four expeditions back for the holidays, remixed into shorter runs. The NMS holiday expeditions 2026 start today with Aquarius, then [Remnant](/blog/nms-remnant-expedition-rewards-redux/), [Our Journey Continues](/blog/nms-expedition-23-our-journey-continues/), and [The Swarm](/blog/nms-swarm-expedition-guide/), each for two weeks, through 20 January 2027. If you missed the limited rewards the first time, the [deep-sea diving suit](/other/EXPD_S15_ARMOUR/), the [heirloom set](/other/VAULT_TORSO/), the [diplodocus companion](/other/EXPD_EGG_23/), the golden [Rasamama S36](/starships/EXPD_SHIP23A/), or the [Direwasp armour](/other/SWARM_TORSO/), this is another chance.
 
 The official post says the re-runs are remixed for a streamlined play experience during a quieter stretch of the year. Patch 7.15, which shipped with the announcement, also says Hello Games fixed mission and text issues in the remixed expeditions and rebalanced the gameplay. There is no public list of what got cut or shortened, so treat the original guides as a map, not a beat-for-beat script.
 
@@ -72,7 +74,7 @@ The coil is a Multi-Tool gravity gun. Our [Gravitino Coil guide](/blog/gravitino
 
 The holiday post leads with the heirloom customisation set. Hello Games described it as lavish exosuit armour inspired by the traditional designs of Balaron textile merchants. In the game data that set is the [Heirloom Suit](/other/VAULT_TORSO/), [Heirloom Breastplate](/other/VAULT_ARMOUR/), [Heirloom Leggings](/other/VAULT_LEGS/), [Heirloom Gloves](/other/VAULT_GLOVES/), and [Heirloom Boots](/other/VAULT_BOOTS/). The original Remnant page also listed exclusive Colossus parts for the expedition: the [Camouflage Finish](/exocraft/TRUCK_PAINT03/), the [Asymmetrical Cabin](/exocraft/TRUCK_CAB03/), and [Mechanical Legs](/exocraft/TRUCK_WHEELS08/). Our expeditions list still shows three posters, a "TOOT TOOT!" reward, the Remnant banner and decal, and the title "Mag-field Expert."
 
-Patch 7.15 fixed several Gravitino Coil and Colossus cargo bugs. That is worth having in place before this one starts.
+Patch 7.15 fixed several Gravitino Coil and Colossus cargo bugs. That is worth having in place before this one starts. Our [Remnant redux guide](/blog/nms-remnant-expedition-rewards-redux/) has the reward table by phase, the milestones the game files confirm, and a plan for finishing before 23 December.
 
 ## Our Journey Continues (23 December to 6 January)
 

@@ -16,6 +16,8 @@ featured: false
 relatedLinks:
   - label: "Holiday expeditions 2026"
     href: "/blog/nms-holiday-expeditions-2026/"
+  - label: "Remnant redux rewards and milestones"
+    href: "/blog/nms-remnant-expedition-rewards-redux/"
   - label: "Swarm expedition guide"
     href: "/blog/nms-swarm-expedition-guide/"
   - label: "Cosmos update"
@@ -246,6 +248,7 @@ If those ??? cells ever clear, we will patch this post.
 
 - [Swarm expedition guide](/blog/nms-swarm-expedition-guide/) - Expedition 22, prior full walkthrough
 - [Cosmos update](/blog/nms-cosmos-update/) - 7.0 stations, salvage, and the Exp 23 teaser
+- [Remnant redux rewards and milestones](/blog/nms-remnant-expedition-rewards-redux/) - Expedition 21, running 9 to 23 December (not the Remnant milestone in this expedition)
 - [Waste Processing guide](/blog/nms-waste-processing-guide/) - Remnant milestone visits a Waste Processing Plant
 - [Xeno-Arena guide](/blog/no-mans-sky-xeno-arena-guide/) - creature battles for Xeno-Arena
 - [Corvette guide](/blog/no-mans-sky-corvette-guide/) - Voyagers Corvette assemble step
