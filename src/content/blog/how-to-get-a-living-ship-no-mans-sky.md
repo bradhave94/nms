@@ -1,5 +1,5 @@
 ---
-title: "How to Get a Living Ship in No Man's Sky (Starbirth Guide)"
+title: "Living Ship NMS: How to Get One (Starbirth Guide)"
 description: "Get a Living Ship in No Man's Sky: buy a Void Egg, finish every Starbirth stage, claim the Fallen Host, then upgrade the organs with Psychonic Eggs."
 pubDate: 2026-10-18
 updatedDate: 2026-10-24
