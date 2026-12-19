@@ -103,7 +103,8 @@ export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: strin
 			'Idempotency-Key': await idempotencyKey(values, startedAt),
 		},
 		body: JSON.stringify({
-			from: `${notificationFromName(values.name, 'NMS Feedback')} <${FEEDBACK_TO}>`,
+			from: FEEDBACK_TO,
+			fromName: notificationFromName(values.name, 'NMS Feedback'),
 			to: FEEDBACK_TO,
 			...(values.email ? { replyTo: [values.email] } : {}),
 			subject: `[Feedback] ${subject}`,

@@ -54,7 +54,8 @@ export const sendNightmail = async (message: NightmailMessage): Promise<string> 
 			'Idempotency-Key': message.idempotencyKey,
 		},
 		body: JSON.stringify({
-			from: message.fromName ? `${message.fromName} <${SITE_MAILBOX}>` : SITE_ADDRESS,
+			from: SITE_MAILBOX,
+			fromName: message.fromName ?? "No Man's Sky Recipes",
 			to: message.to,
 			...(message.replyTo ? { replyTo: [message.replyTo] } : {}),
 			subject: message.subject.replace(/\s+/g, ' ').slice(0, 998),

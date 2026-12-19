@@ -79,7 +79,7 @@ export const notifyNewSubmission = (alliance: Alliance): Promise<void> =>
 		].join('\n'),
 		ADMIN_URL,
 		alliance.contact,
-		`alliance-new-${alliance.id}-${alliance.createdAt.replace(/[^\\x21-\\x7e]/g, '')}`,
+		`alliance-new-${alliance.id}-${alliance.createdAt.replace(/[^\x21-\x7e]/g, '')}`,
 		alliance.name,
 	);
 
