@@ -76,8 +76,11 @@ export const looksAutomated = (form: FormData, now = Date.now()): boolean => {
 	);
 };
 
-/** Sends one feedback email. Throws on a missing key or a non-2xx Nightmail response. */
-export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: string): Promise<void> => {
+/**
+ * Sends one feedback email. Throws on a missing key or a non-2xx Nightmail response.
+ * Returns the Nightmail email id (logged for delivery checks).
+ */
+export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: string): Promise<string> => {
 	const apiKey = env.NIGHTMAIL_API_KEY;
 	if (!apiKey) throw new Error('NIGHTMAIL_API_KEY is not set');
 
@@ -116,6 +119,18 @@ export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: strin
 		} catch {
 			// Non-JSON error body; the status is enough.
 		}
+		// A double-click while the first send is still running: that send goes out, so treat it as sent.
+		if (response.status === 409 && code === 'IDEMPOTENCY_IN_PROGRESS') return 'duplicate-in-progress';
 		throw new Error(`Nightmail send failed: HTTP ${response.status} ${code}`.trim());
 	}
+	let id = '';
+	try {
+		const body = (await response.json()) as { id?: string };
+		id = body.id ?? '';
+	} catch {
+		// Ignore an unreadable success body.
+	}
+	// eslint-disable-next-line no-console -- one line per send so delivery can be confirmed in Workers Logs
+	console.log('Feedback email sent', id);
+	return id;
 };
