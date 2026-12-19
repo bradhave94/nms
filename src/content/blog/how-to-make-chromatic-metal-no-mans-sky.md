@@ -1,6 +1,6 @@
 ---
-title: "Chromatic Metal NMS: How to Make It, Best Ratios"
-description: "How to make Chromatic Metal in No Man's Sky: where to find Copper, Cadmium, Emeril and Indium, every refiner recipe, and the best ratio by star color."
+title: "How to Get Chromatic Metal in No Man's Sky (Fastest Methods)"
+description: "How to get Chromatic Metal in No Man's Sky: fastest refiner recipes, from 2 Copper making 1 up to Activated Indium or Quartzite plus Pure Ferrite making 8."
 pubDate: 2026-10-14
 updatedDate: 2026-10-24
 heroImage: "/images/blog/how-to-make-chromatic-metal-no-mans-sky.webp"

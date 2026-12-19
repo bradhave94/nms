@@ -147,7 +147,7 @@ The first real update after a troubled launch, and the one that proved Hello Gam
 
 #### Living Ship (February 27, 2020)
 
-[Living Ship](https://www.nomanssky.com/living-ship-update/) added a completely different ship class: organic spacecraft that function more like creatures than machines. You hatch one from a Void Egg through a questline that takes several real-world days. The resulting ship upgrades by growing new organic modules rather than installing standard tech. They have their own abilities and look nothing like conventional ships. If you've never seen one, go find one. They're strange and beautiful.
+[Living Ship](https://www.nomanssky.com/living-ship-update/) added a completely different ship class: organic spacecraft that function more like creatures than machines. You hatch one from a Void Egg through a questline that takes several real-world days. The resulting ship upgrades by growing new organic modules rather than installing standard tech. They have their own abilities and look nothing like conventional ships. If you've never seen one, go find one. They're strange and beautiful. The [living ship guide](/blog/how-to-get-a-living-ship-no-mans-sky/) covers the Void Egg and the Starbirth mission.
 
 #### Exo Mech (April 8, 2020)
 
