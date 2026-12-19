@@ -360,7 +360,7 @@ const setEditStatus = async (id: number, status: 'applied' | 'rejected'): Promis
 };
 
 /** Copies a pending edit onto its listing. The listing keeps its own private contact. */
-export const applyAllianceEdit = async (id: number): Promise<Alliance | undefined> => {
+export const applyAllianceEdit = async (id: number): Promise<(Alliance & { editContact: string }) | undefined> => {
 	const result = await (await db()).execute({ sql: `SELECT * FROM alliance_edits WHERE id = ? AND status = 'pending'`, args: [id] });
 	const row = result.rows[0];
 	if (!row) return undefined;
@@ -369,7 +369,9 @@ export const applyAllianceEdit = async (id: number): Promise<Alliance | undefine
 	if (!alliance) return undefined;
 	await updateAlliance(alliance.id, { ...edit.proposed, contact: alliance.contact });
 	await setEditStatus(id, 'applied');
-	return alliance;
+	// The edit requester's own private contact, for the approval email.
+	// Name as it is after the edit, in case the edit renamed the alliance.
+	return { ...alliance, name: edit.proposed.name || alliance.name, editContact: edit.proposed.contact ?? '' };
 };
 
 export const rejectAllianceEdit = (id: number): Promise<void> => setEditStatus(id, 'rejected');

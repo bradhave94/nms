@@ -12,18 +12,10 @@ interface D1Database {
 	batch(statements: D1PreparedStatement[]): Promise<D1Result<unknown>[]>;
 }
 
-/** The `send_email` binding's structured send (https://developers.cloudflare.com/email-service/api/send-emails/workers-api/). */
-interface SendEmail {
-	send(message: { to: string; from: string | { email: string; name?: string }; subject: string; text?: string; html?: string }): Promise<{
-		messageId: string;
-	}>;
-}
-
 declare module 'cloudflare:workers' {
 	export const env: {
 		ALLIANCES_DB?: D1Database;
-		ALERT_EMAIL?: SendEmail;
-		/** Nightmail API key for the feedback form (src/utils/feedback.ts). Worker secret. */
+		/** Nightmail API key for the feedback form and alliance emails (src/utils/nightmail.ts). Worker secret. */
 		NIGHTMAIL_API_KEY?: string;
 		/** Per-IP rate limit for feedback submissions (wrangler.jsonc `ratelimits`). */
 		FEEDBACK_RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };

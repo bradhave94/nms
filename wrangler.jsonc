@@ -24,15 +24,8 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Alliance submission alerts (src/utils/allianceNotify.ts). Cloudflare Email Sending is enabled on the subdomain
-  // mail.nomansskyrecipes.com only (its records live under mail.); the apex keeps its Google mail. Sends to a verified
-  // destination address are free.
-  "send_email": [
-    {
-      "name": "ALERT_EMAIL",
-      "allowed_sender_addresses": ["alerts@mail.nomansskyrecipes.com"]
-    }
-  ],
+  // Alliance alerts and approval emails (src/utils/allianceNotify.ts) go through Nightmail with the NIGHTMAIL_API_KEY
+  // secret. The old ALERT_EMAIL send_email binding (Cloudflare Email Sending on mail.nomansskyrecipes.com) is no longer used.
   // Feedback form per-IP rate limit (src/pages/api/feedback.ts). Counters are per Cloudflare location, not global.
   "ratelimits": [
     {
@@ -41,8 +34,7 @@
       "simple": { "limit": 5, "period": 60 }
     }
   ],
-  // Secrets (set on the Worker, never in this repo): NIGHTMAIL_API_KEY (feedback form), ALLIANCES_ADMIN_TOKEN, optional ALLIANCES_ALERT_EMAIL (the verified
-  // destination address), optional ALLIANCES_NTFY_TOPIC (legacy, unset: ntfy rate-limits shared Workers IPs).
+  // Secrets (set on the Worker, never in this repo): NIGHTMAIL_API_KEY (feedback form, alliance alerts and approval emails), ALLIANCES_ADMIN_TOKEN, optional ALLIANCES_NTFY_TOPIC (legacy, unset: ntfy rate-limits shared Workers IPs).
   // Test address <name>.<subdomain>.workers.dev until cutover; public/_headers sends noindex there.
   "workers_dev": true,
   "preview_urls": false,
