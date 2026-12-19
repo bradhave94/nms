@@ -370,7 +370,8 @@ export const applyAllianceEdit = async (id: number): Promise<(Alliance & { editC
 	await updateAlliance(alliance.id, { ...edit.proposed, contact: alliance.contact });
 	await setEditStatus(id, 'applied');
 	// The edit requester's own private contact, for the approval email.
-	return { ...alliance, editContact: edit.proposed.contact ?? '' };
+	// Name as it is after the edit, in case the edit renamed the alliance.
+	return { ...alliance, name: edit.proposed.name || alliance.name, editContact: edit.proposed.contact ?? '' };
 };
 
 export const rejectAllianceEdit = (id: number): Promise<void> => setEditStatus(id, 'rejected');

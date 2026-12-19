@@ -16,7 +16,25 @@ export const emailFromContact = (contact: string | undefined): string | undefine
 	return value.length <= 254 && EMAIL_PATTERN.test(value) ? value : undefined;
 };
 
+/**
+ * Display name for internal notifications to traveler@: "<Name> via <label>", or just "<label>" when no name was
+ * given. Strips quotes, angle brackets, backslashes and control characters, collapses whitespace, caps the name at 60.
+ */
+export const notificationFromName = (name: string | undefined, label: 'NMS Feedback' | 'NMS Alliances'): string => {
+	const clean = (name ?? '')
+		.replace(/["'<>\\]/g, '')
+		// eslint-disable-next-line no-control-regex -- strip CR/LF and other control characters from a header value
+		.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim()
+		.slice(0, 60)
+		.trim();
+	return clean ? `${clean} via ${label}` : label;
+};
+
 export interface NightmailMessage {
+	/** Display name; defaults to "No Man's Sky Recipes". The address is always traveler@. */
+	fromName?: string;
 	to: string;
 	replyTo?: string;
 	subject: string;
@@ -36,7 +54,7 @@ export const sendNightmail = async (message: NightmailMessage): Promise<string> 
 			'Idempotency-Key': message.idempotencyKey,
 		},
 		body: JSON.stringify({
-			from: SITE_ADDRESS,
+			from: message.fromName ? `${message.fromName} <${SITE_MAILBOX}>` : SITE_ADDRESS,
 			to: message.to,
 			...(message.replyTo ? { replyTo: [message.replyTo] } : {}),
 			subject: message.subject.replace(/\s+/g, ' ').slice(0, 998),

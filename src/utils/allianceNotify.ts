@@ -9,7 +9,7 @@
 import { ALLIANCES_NTFY_TOPIC } from 'astro:env/server';
 import { env, waitUntil } from 'cloudflare:workers';
 import type { Alliance } from './alliances';
-import { SITE_MAILBOX, emailFromContact, sendNightmail } from './nightmail';
+import { SITE_MAILBOX, emailFromContact, notificationFromName, sendNightmail } from './nightmail';
 
 const SITE_URL = 'https://nomansskyrecipes.com';
 const ADMIN_URL = `${SITE_URL}/alliances/admin/`;
@@ -22,9 +22,11 @@ const sendAlert = async (
 	reviewUrl: string,
 	contact: string,
 	idempotencyKey: string,
+	submitterName: string,
 ): Promise<void> => {
 	try {
 		const id = await sendNightmail({
+			fromName: notificationFromName(submitterName, 'NMS Alliances'),
 			to: SITE_MAILBOX,
 			replyTo: emailFromContact(contact),
 			subject,
@@ -59,8 +61,10 @@ const notify = async (
 	reviewUrl: string,
 	contact: string,
 	idempotencyKey: string,
+	submitterName: string,
 ): Promise<void> => {
-	if (env.NIGHTMAIL_API_KEY) waitUntil(sendAlert(subject, body, reviewUrl, contact, idempotencyKey));
+	if (env.NIGHTMAIL_API_KEY)
+		waitUntil(sendAlert(subject, body, reviewUrl, contact, idempotencyKey, submitterName));
 	else console.error('Alliance email alert skipped: NIGHTMAIL_API_KEY is not set');
 	if (ALLIANCES_NTFY_TOPIC) waitUntil(sendNtfy(subject, body, reviewUrl));
 };
@@ -75,7 +79,8 @@ export const notifyNewSubmission = (alliance: Alliance): Promise<void> =>
 		].join('\n'),
 		ADMIN_URL,
 		alliance.contact,
-		`alliance-new-${alliance.id}`,
+		`alliance-new-${alliance.id}-${alliance.createdAt.replace(/[^\\x21-\\x7e]/g, '')}`,
+		alliance.name,
 	);
 
 export const notifyEditRequest = (
@@ -92,6 +97,7 @@ export const notifyEditRequest = (
 		`${ADMIN_URL}?view=edits`,
 		requesterContact,
 		`alliance-edit-${crypto.randomUUID()}`,
+		allianceName,
 	);
 
 /**

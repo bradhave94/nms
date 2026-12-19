@@ -5,6 +5,7 @@
  * minimum fill time. Automated-looking submissions get the normal thank-you and nothing is sent.
  */
 import { env } from 'cloudflare:workers';
+import { notificationFromName } from './nightmail';
 
 export interface FeedbackValues {
 	name: string;
@@ -25,7 +26,6 @@ const MIN_FILL_MILLISECONDS = 3000;
 const EMAIL_PATTERN = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 
 const NIGHTMAIL_SEND_URL = 'https://nightmail.dev/v1/emails/send';
-const FEEDBACK_ADDRESS = "No Man's Sky Recipes <traveler@nomansskyrecipes.com>";
 const FEEDBACK_TO = 'traveler@nomansskyrecipes.com';
 
 export const THANK_YOU_URL = '/feedback/?sent=1';
@@ -103,7 +103,7 @@ export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: strin
 			'Idempotency-Key': await idempotencyKey(values, startedAt),
 		},
 		body: JSON.stringify({
-			from: FEEDBACK_ADDRESS,
+			from: `${notificationFromName(values.name, 'NMS Feedback')} <${FEEDBACK_TO}>`,
 			to: FEEDBACK_TO,
 			...(values.email ? { replyTo: [values.email] } : {}),
 			subject: `[Feedback] ${subject}`,
