@@ -1,11 +1,76 @@
 ---
 // On demand so the form's startedAt spam check is stamped per visit, and so ?sent=1 can show the thank-you.
+// The form posts to /api/feedback/, which rewrites POST requests here so errors re-render with the normal page assets.
+import { env } from 'cloudflare:workers';
 import FeedbackPage from '@components/FeedbackPage.astro';
+import {
+	EMPTY_FEEDBACK,
+	feedbackFromForm,
+	looksAutomated,
+	sendFeedbackEmail,
+	validateFeedback,
+	type FeedbackFieldErrors,
+	type FeedbackValues,
+} from '@utils/feedback';
 
 export const prerender = false;
 
-const sent = Astro.url.searchParams.get('sent') === '1';
+let sent = Astro.url.searchParams.get('sent') === '1';
+let values: FeedbackValues = EMPTY_FEEDBACK;
+let errors: FeedbackFieldErrors = {};
+let formError: string | undefined;
+
+if (Astro.request.method === 'POST') {
+	let form: FormData | undefined;
+	try {
+		form = await Astro.request.formData();
+	} catch {
+		formError = 'We could not read your submission. Please try again.';
+		Astro.response.status = 400;
+	}
+
+	if (form) {
+		values = feedbackFromForm(form);
+		errors = validateFeedback(values);
+
+		if (Object.keys(errors).length > 0) {
+			formError = 'Some fields need fixing. Check the highlighted fields below.';
+			Astro.response.status = 400;
+		} else if (looksAutomated(form)) {
+			// Pretend it worked so automated submitters get no signal.
+			return Astro.redirect('/feedback/?sent=1', 303);
+		} else {
+			// Light per-IP limit (Cloudflare rate-limit binding). Fails open if the binding errors or is missing.
+			let limited = false;
+			const ip = Astro.request.headers.get('CF-Connecting-IP');
+			if (env.FEEDBACK_RATE_LIMITER && ip) {
+				try {
+					limited = !(await env.FEEDBACK_RATE_LIMITER.limit({ key: ip })).success;
+				} catch (error) {
+					console.error('Feedback rate limit check failed', error instanceof Error ? error.message : error);
+				}
+			}
+
+			if (limited) {
+				formError = 'Too many messages from your connection. Please wait a minute and try again.';
+				Astro.response.status = 429;
+			} else {
+				try {
+					await sendFeedbackEmail(values, String(form.get('startedAt') ?? ''));
+					return Astro.redirect('/feedback/?sent=1', 303);
+				} catch (error) {
+					console.error('Feedback send failed', error instanceof Error ? error.message : error);
+					formError = 'We could not send your feedback right now. Please try again in a few minutes.';
+					Astro.response.status = 502;
+				}
+			}
+		}
+	}
+} else if (Astro.request.method !== 'GET' && Astro.request.method !== 'HEAD') {
+	return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD, POST' } });
+}
+
 Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
-<FeedbackPage {sent} />
+<FeedbackPage {sent} {values} {errors} {formError} />

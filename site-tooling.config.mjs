@@ -24,7 +24,7 @@ export default {
     og: { title: 'brandless-ok' },
     extraMeta: ['og:locale'],
     notFound: 'light',
-    onDemand: '^/alliances(/|$)',          // prerender = false: served by the Worker, no HTML in dist
+    onDemand: '^/(alliances|feedback)(/|$)',          // prerender = false: served by the Worker, no HTML in dist
     stubs: true,                            // Astro.redirect() meta-refresh pages for legacy URLs count as redirects
     redirects: ['vercel.json', 'public/_redirects'],
     requireVideoGame: 'all',

@@ -1,6 +1,6 @@
 /**
  * Feedback form (/feedback/) handling, posted to /api/feedback/. Sends through Nightmail
- * (https://nightmail.dev/docs.md, POST /v1/emails/send) to feedback@nomansskyrecipes.com using the
+ * (https://nightmail.dev/docs.md, POST /v1/emails/send) to traveler@nomansskyrecipes.com using the
  * NIGHTMAIL_API_KEY Worker secret. Spam checks mirror the alliance submit form: a honeypot field and a
  * minimum fill time. Automated-looking submissions get the normal thank-you and nothing is sent.
  */
@@ -25,10 +25,17 @@ const MIN_FILL_MILLISECONDS = 3000;
 const EMAIL_PATTERN = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/;
 
 const NIGHTMAIL_SEND_URL = 'https://nightmail.dev/v1/emails/send';
-const FEEDBACK_ADDRESS = 'NMS Recipes feedback <feedback@nomansskyrecipes.com>';
-const FEEDBACK_TO = 'feedback@nomansskyrecipes.com';
+const FEEDBACK_ADDRESS = "No Man's Sky Recipes <traveler@nomansskyrecipes.com>";
+const FEEDBACK_TO = 'traveler@nomansskyrecipes.com';
 
 export const THANK_YOU_URL = '/feedback/?sent=1';
+
+/** Same submission (same form render and same fields) reuses the key, so double-clicks and resubmits don't send twice. */
+const idempotencyKey = async (values: FeedbackValues, startedAt: string): Promise<string> => {
+	const data = new TextEncoder().encode(JSON.stringify([startedAt, values]));
+	const digest = await crypto.subtle.digest('SHA-256', data);
+	return `feedback-${Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')}`;
+};
 
 const field = (form: FormData, name: string): string => {
 	const value = form.get(name);
@@ -36,7 +43,7 @@ const field = (form: FormData, name: string): string => {
 };
 
 export const feedbackFromForm = (form: FormData): FeedbackValues => ({
-	name: field(form, 'name'),
+	name: field(form, 'name').replace(/\s+/g, ' '),
 	email: field(form, 'email'),
 	subject: field(form, 'subject'),
 	message: field(form, 'message'),
@@ -70,7 +77,7 @@ export const looksAutomated = (form: FormData, now = Date.now()): boolean => {
 };
 
 /** Sends one feedback email. Throws on a missing key or a non-2xx Nightmail response. */
-export const sendFeedbackEmail = async (values: FeedbackValues): Promise<void> => {
+export const sendFeedbackEmail = async (values: FeedbackValues, startedAt: string): Promise<void> => {
 	const apiKey = env.NIGHTMAIL_API_KEY;
 	if (!apiKey) throw new Error('NIGHTMAIL_API_KEY is not set');
 
@@ -90,7 +97,7 @@ export const sendFeedbackEmail = async (values: FeedbackValues): Promise<void> =
 		headers: {
 			Authorization: `Bearer ${apiKey}`,
 			'Content-Type': 'application/json',
-			'Idempotency-Key': crypto.randomUUID(),
+			'Idempotency-Key': await idempotencyKey(values, startedAt),
 		},
 		body: JSON.stringify({
 			from: FEEDBACK_ADDRESS,
