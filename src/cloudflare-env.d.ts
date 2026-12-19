@@ -23,6 +23,10 @@ declare module 'cloudflare:workers' {
 	export const env: {
 		ALLIANCES_DB?: D1Database;
 		ALERT_EMAIL?: SendEmail;
+		/** Nightmail API key for the feedback form (src/utils/feedback.ts). Worker secret. */
+		NIGHTMAIL_API_KEY?: string;
+		/** Per-IP rate limit for feedback submissions (wrangler.jsonc `ratelimits`). */
+		FEEDBACK_RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 		/** Static assets (dist/client), wrangler.jsonc `assets.binding`. */
 		ASSETS?: { fetch(input: Request | URL | string): Promise<Response> };
 	};

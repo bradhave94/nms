@@ -1,0 +1,42 @@
+---
+// The /feedback/ page body, shared by src/pages/feedback.astro and the error re-render in src/pages/api/feedback.ts.
+import '@assets/css/alliances.css';
+import Layout from '@layouts/Layout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Form from './Form.astro';
+import { EMPTY_FEEDBACK, type FeedbackFieldErrors, type FeedbackValues } from '@utils/feedback';
+
+interface Props {
+	sent?: boolean;
+	values?: FeedbackValues;
+	errors?: FeedbackFieldErrors;
+	formError?: string;
+}
+
+const { sent = false, values = EMPTY_FEEDBACK, errors = {}, formError } = Astro.props;
+---
+
+<Layout
+	title="Feedback | No Man's Sky Recipes"
+	description="Leave feedback for No Man's Sky Recipes"
+	slug="feedback"
+	robots="noindex,follow,max-image-preview:large"
+>
+	<div class="site-form max-w-2xl pb-16">
+		<Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Feedback' }]} className="!px-0 pt-4 mb-4" />
+		<header class="mb-8">
+			<h1>Share your feedback</h1>
+			<p class="lede">Spotted a wrong recipe, a missing item or a bug? Have an idea for the site? We read every message.</p>
+		</header>
+		{sent ? (
+			<div class="notice success" role="status">
+				<p><strong>Thanks for your feedback.</strong> We've received your message and read every one.</p>
+			</div>
+		) : (
+			<>
+				{formError && <p class="notice error mb-6" role="alert">{formError}</p>}
+				<Form {values} {errors} />
+			</>
+		)}
+	</div>
+</Layout>

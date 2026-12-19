@@ -33,7 +33,15 @@
       "allowed_sender_addresses": ["alerts@mail.nomansskyrecipes.com"]
     }
   ],
-  // Secrets (set on the Worker, never in this repo): ALLIANCES_ADMIN_TOKEN, optional ALLIANCES_ALERT_EMAIL (the verified
+  // Feedback form per-IP rate limit (src/pages/api/feedback.ts). Counters are per Cloudflare location, not global.
+  "ratelimits": [
+    {
+      "name": "FEEDBACK_RATE_LIMITER",
+      "namespace_id": "2507",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  // Secrets (set on the Worker, never in this repo): NIGHTMAIL_API_KEY (feedback form), ALLIANCES_ADMIN_TOKEN, optional ALLIANCES_ALERT_EMAIL (the verified
   // destination address), optional ALLIANCES_NTFY_TOPIC (legacy, unset: ntfy rate-limits shared Workers IPs).
   // Test address <name>.<subdomain>.workers.dev until cutover; public/_headers sends noindex there.
   "workers_dev": true,

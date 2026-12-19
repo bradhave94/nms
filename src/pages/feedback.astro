@@ -1,22 +1,11 @@
 ---
-import '@assets/css/alliances.css';
-import Layout from '../layouts/Layout.astro';
-import Breadcrumbs from '@components/Breadcrumbs.astro';
-import Form from '../components/Form.astro';
+// On demand so the form's startedAt spam check is stamped per visit, and so ?sent=1 can show the thank-you.
+import FeedbackPage from '@components/FeedbackPage.astro';
+
+export const prerender = false;
+
+const sent = Astro.url.searchParams.get('sent') === '1';
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
-<Layout
-	title="Feedback | No Man's Sky Recipes"
-	description="Leave feedback for No Man's Sky Recipes"
-	slug="feedback"
-	robots="noindex,follow,max-image-preview:large"
->
-	<div class="site-form max-w-2xl pb-16">
-		<Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Feedback' }]} className="!px-0 pt-4 mb-4" />
-		<header class="mb-8">
-			<h1>Share your feedback</h1>
-			<p class="lede">Spotted a wrong recipe, a missing item or a bug? Have an idea for the site? We read every message.</p>
-		</header>
-		<Form />
-	</div>
-</Layout>
+<FeedbackPage {sent} />
