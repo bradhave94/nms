@@ -28,6 +28,7 @@ import {
 	type AllianceEdit,
 } from '@utils/alliancesDb';
 import { swatchStyle } from '@utils/contrast';
+import { sendApprovalEmail } from '@utils/allianceNotify';
 import { isAdmin, isAdminConfigured, logIn, logOut } from '@utils/allianceAdmin';
 
 export const prerender = false;
@@ -64,11 +65,16 @@ if (Astro.request.method === 'POST') {
 		const id = Number(form.get('id'));
 		const returnTo = toView(form.get('view')) ?? view;
 		if (action === 'approve' || action === 'reject' || action === 'pending') {
+			const before = action === 'approve' ? await getAllianceById(id) : undefined;
 			await setAllianceStatus(id, action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'pending');
+			// Email the submitter only when the listing actually becomes approved. Never blocks the approval.
+			if (before && before.status !== 'approved')
+				await sendApprovalEmail('new', before, before.contact, before.updatedAt);
 			return Astro.redirect(viewUrl(returnTo, `Listing ${action === 'pending' ? 'moved back to pending' : `${action}d`}.`), 303);
 		}
 		if (action === 'apply-edit') {
 			const updated = await applyAllianceEdit(id);
+			if (updated) await sendApprovalEmail('edit', updated, updated.editContact, String(id));
 			return Astro.redirect(viewUrl('edits', updated ? `Edit applied to ${updated.name}.` : 'That edit was already handled.'), 303);
 		}
 		if (action === 'reject-edit') {

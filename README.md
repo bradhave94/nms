@@ -55,7 +55,7 @@ No secrets or production access are required.
 There is no required `.env` file. To test alliance moderation, add a
 development-only `ALLIANCES_ADMIN_TOKEN` to the gitignored `.dev.vars` after the
 orb starts, then restart the dev service. Without it, admin login stays disabled.
-Leave `ALLIANCES_ALERT_EMAIL` and `ALLIANCES_NTFY_TOPIC` unset for normal local
+Leave `ALLIANCES_NTFY_TOPIC` unset for normal local
 work. Setup never copies production secrets or writes credentials into snapshots,
 which can be reused by other threads and project members.
 

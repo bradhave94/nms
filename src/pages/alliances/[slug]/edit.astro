@@ -75,7 +75,7 @@ if (Astro.request.method === 'POST') {
 				formError = 'You have sent a few edits today already. Please try again tomorrow.';
 			} else {
 				await createAllianceEdit(alliance.id, result.value, note, submitterHash);
-				await notifyEditRequest(alliance.name, changes.map((change) => change.label));
+				await notifyEditRequest(alliance.name, changes.map((change) => change.label), result.value.contact);
 				return Astro.redirect(`${editUrl}?submitted=1`, 303);
 			}
 		} catch (error) {
