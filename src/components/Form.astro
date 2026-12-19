@@ -1,28 +1,54 @@
 ---
-// Feedback form, sent through Formspree. Styles come from assets/css/alliances.css (.site-form).
+// Feedback form, posted to /api/feedback/ and emailed through Nightmail. Styles come from assets/css/alliances.css (.site-form).
+import {
+	EMPTY_FEEDBACK,
+	FEEDBACK_LIMITS,
+	type FeedbackField,
+	type FeedbackFieldErrors,
+	type FeedbackValues,
+} from '@utils/feedback';
+
+interface Props {
+	values?: FeedbackValues;
+	errors?: FeedbackFieldErrors;
+}
+
+const { values = EMPTY_FEEDBACK, errors = {} } = Astro.props;
+const invalid = (name: FeedbackField) => (errors[name] ? 'true' : undefined);
+const describedBy = (name: FeedbackField, help?: string) =>
+	[help, errors[name] ? `feedback-${name}-error` : undefined].filter(Boolean).join(' ') || undefined;
 ---
 
-<form action="https://formspree.io/mzbjbkzw" method="POST" class="panel space-y-5">
+<form action="/api/feedback/" method="POST" class="panel space-y-5">
+	<input type="hidden" name="startedAt" value={String(Date.now())} />
+	<div class="honeypot" aria-hidden="true">
+		<label for="feedback-website-confirm">Leave this empty</label>
+		<input id="feedback-website-confirm" type="text" name="websiteConfirm" tabindex="-1" autocomplete="off" />
+	</div>
 	<p class="help !mt-0"><span class="required" aria-hidden="true">*</span> Required</p>
 	<div class="grid gap-5 sm:grid-cols-2">
 		<div>
 			<label for="feedback-name">Name <span class="required" aria-hidden="true">*</span></label>
-			<input id="feedback-name" type="text" name="name" autocomplete="given-name" maxlength="80" required />
+			<input id="feedback-name" type="text" name="name" autocomplete="given-name" maxlength={FEEDBACK_LIMITS.name} required value={values.name} aria-invalid={invalid('name')} aria-describedby={describedBy('name')} />
+			{errors.name && <p id="feedback-name-error" class="field-error">{errors.name}</p>}
 		</div>
 		<div>
 			<label for="feedback-email">Email <span class="optional">(optional)</span></label>
-			<input id="feedback-email" type="email" name="email" autocomplete="email" maxlength="120" aria-describedby="feedback-email-help" />
+			<input id="feedback-email" type="email" name="email" autocomplete="email" maxlength={FEEDBACK_LIMITS.email} value={values.email} aria-invalid={invalid('email')} aria-describedby={describedBy('email', 'feedback-email-help')} />
 			<p id="feedback-email-help" class="help">Only if you'd like a reply.</p>
+			{errors.email && <p id="feedback-email-error" class="field-error">{errors.email}</p>}
 		</div>
 	</div>
 	<div>
 		<label for="feedback-subject">Subject <span class="required" aria-hidden="true">*</span></label>
-		<input id="feedback-subject" type="text" name="subject" maxlength="120" required />
+		<input id="feedback-subject" type="text" name="subject" maxlength={FEEDBACK_LIMITS.subject} required value={values.subject} aria-invalid={invalid('subject')} aria-describedby={describedBy('subject')} />
+		{errors.subject && <p id="feedback-subject-error" class="field-error">{errors.subject}</p>}
 	</div>
 	<div>
 		<label for="feedback-message">Message <span class="required" aria-hidden="true">*</span></label>
-		<textarea id="feedback-message" name="message" rows="6" maxlength="5000" required aria-describedby="feedback-message-help"></textarea>
+		<textarea id="feedback-message" name="message" rows="6" maxlength={FEEDBACK_LIMITS.message} required aria-invalid={invalid('message')} aria-describedby={describedBy('message', 'feedback-message-help')}>{values.message ? `\n${values.message}` : ''}</textarea>
 		<p id="feedback-message-help" class="help">For a wrong recipe or missing item, include the item name so we can find it.</p>
+		{errors.message && <p id="feedback-message-error" class="field-error">{errors.message}</p>}
 	</div>
 	<div class="pt-1">
 		<button type="submit" class="btn-primary">Send feedback</button>
