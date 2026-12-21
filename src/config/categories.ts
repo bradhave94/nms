@@ -54,7 +54,7 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	products: {
 		slug: 'products',
 		h1: 'Products',
-		metaTitle: 'NMS Products Database & Craft Chains',
+		metaTitle: 'NMS Craftable Products & Advanced Materials',
 		idLabel: 'Product',
 		description:
 			"Search No Man's Sky craftable products and components. Open each page for ingredients, unit values, and full manufacturing chains.",
@@ -68,7 +68,7 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	buildings: {
 		slug: 'buildings',
 		h1: 'Building Parts',
-		metaTitle: 'Building Parts',
+		metaTitle: 'NMS Base Building Parts & Structures',
 		idLabel: 'Building Part',
 		description:
 			"Every No Man's Sky building part: base structures, decorations, freighter rooms and orbital base modules. Open each part for its build cost.",
@@ -92,7 +92,7 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	upgrades: {
 		slug: 'upgrades',
 		h1: 'Upgrades',
-		metaTitle: 'Upgrades',
+		metaTitle: 'NMS Upgrade Modules & Stat Ranges',
 		idLabel: 'Upgrade Module',
 		description:
 			"No Man's Sky upgrade modules for exosuit, multi-tool, starship, exocraft and freighter technology. Open each module for its stat ranges.",
@@ -103,14 +103,14 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	raw: {
 		slug: 'raw',
 		h1: 'Raw Materials',
-		metaTitle: 'Raw Materials',
+		metaTitle: 'NMS Raw Materials & Resources List',
 		idLabel: 'Raw Material',
 		description:
-			"Browse No Man's Sky raw materials, foundational resources, and ingredient pages for crafting, refining, cooking, and upgrade chains.",
+			"No Man's Sky raw materials and resources list. Open any resource page for its refiner recipes, crafting uses, and the upgrade chains that spend it.",
 		pageDescription:
-			"Browse No Man's Sky raw materials, base resources, and mining ingredients used in crafting, refining, cooking, and technology upgrades.",
+			"No Man's Sky raw materials and resources list. Open any resource page for its refiner recipes, crafting uses, and the upgrade chains that spend it.",
 		intro:
-			'The resources behind every crafting, refining, cooking and upgrade chain in No Man\u2019s Sky. Open one for the recipes it unlocks.',
+			'The resources behind every crafting, refining, cooking and upgrade chain in No Man\u2019s Sky. Open one for the recipes it unlocks. See [refiner recipes](/refining/), the [crafting guide](/crafting-guide/), and the [Chromatic Metal guide](/blog/how-to-make-chromatic-metal-no-mans-sky/).',
 		pageIntro:
 			"Raw materials are the foundation of crafting, refining, and upgrades in No Man's Sky.",
 		datasets: ['RawMaterials'],
@@ -132,11 +132,12 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	exocraft: {
 		slug: 'exocraft',
 		h1: 'Exocraft',
-		metaTitle: 'Exocraft',
+		metaTitle: 'NMS Exocraft Upgrades, Modules & Tech',
 		idLabel: 'Exocraft Item',
 		description:
-			"No Man's Sky exocraft items: vehicle technology, modules and components. Open each page for craft costs and the recipes they appear in.",
-		intro: 'Exocraft items support planetary vehicles with fuel, modules, and specialized components.',
+			'NMS exocraft upgrades, modules and vehicle tech. Open each exocraft page for craft costs, related recipes, and the parts your planetary vehicles use.',
+		intro:
+			'Exocraft items support planetary vehicles with fuel, modules, and specialized components. See [technology](/technology/) and the [waste processing guide](/blog/nms-waste-processing-guide/).',
 		datasets: ['Exocraft'],
 		idStrategy: 'props',
 	},
@@ -191,10 +192,10 @@ export const categories: Record<CategorySlug, CategoryConfig> = {
 	technology: {
 		slug: 'technology',
 		h1: 'Technology',
-		metaTitle: 'NMS Technology & Suit Upgrades',
+		metaTitle: 'NMS Technology Modules, Blueprints & Upgrades',
 		idLabel: 'Technology Item',
 		description:
-			"Browse No Man's Sky technology for exosuit, multi-tool, ship, and base systems. Open each page for craft costs and upgrade modules.",
+			'NMS technology modules, blueprints and upgrades for the exosuit, multi-tool, starships and bases. Open each technology page for the listed build costs.',
 		intro:
 			'Technology items power your suit, ship, multitool, and base systems with specialized upgrades and devices. See [upgrades](/upgrades/) and the [crafting guide](/crafting-guide/).',
 		datasets: ['ConstructedTechnology', 'Technology', 'TechnologyModule'],

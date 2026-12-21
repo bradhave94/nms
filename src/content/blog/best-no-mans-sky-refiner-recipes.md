@@ -1,8 +1,8 @@
 ---
-title: "Best NMS Refiner Recipes"
-description: "Best No Man's Sky refiner recipes for nanites, units, and chromatic metal — exact ratios, Chlorine loop, and which refiner you need."
+title: "Best No Man's Sky Refiner Recipes (2026): Nanites & Units"
+description: "Best No Man's Sky refiner recipes for nanites and units: Tainted Metal, the Chlorine loop, Chromatic Metal ratios, and Medium or Large Refiner recipes."
 pubDate: 2024-10-09
-updatedDate: 2026-10-09
+updatedDate: 2026-12-21
 heroImage: "/images/blog/refiner-recipes.webp"
 category: "blog"
 tags:
@@ -13,15 +13,19 @@ tags:
 featured: true
 relatedLinks:
   - label: "Browse all refiner recipes"
-    href: "/refining"
+    href: "/refining/"
   - label: "Open the crafting calculator"
-    href: "/calculator"
+    href: "/calculator/"
   - label: "Raw materials reference"
-    href: "/raw"
+    href: "/raw/"
   - label: "Technology upgrades"
-    href: "/technology"
+    href: "/technology/"
   - label: "Nanite farm guide"
     href: "/blog/best-nanite-farms-no-mans-sky/"
+  - label: "How to make units fast"
+    href: "/blog/how-to-make-units-fast-no-mans-sky/"
+  - label: "How to make Chromatic Metal"
+    href: "/blog/how-to-make-chromatic-metal-no-mans-sky/"
   - label: "Chromatic Metal"
     href: "/raw/STELLAR2/"
 faqs:
@@ -39,7 +43,7 @@ The refiner has hundreds of recipes and most of them don't matter. A handful are
 
 ## Nanite farming recipes
 
-Which route is best depends on what you already have access to.
+Which route is best depends on what you already have access to. For farm layouts beyond these conversions, see the [best nanite farms](/blog/best-nanite-farms-no-mans-sky/) guide.
 
 ### Tainted Metal → nanites (best single-step recipe)
 
@@ -89,7 +93,7 @@ This is the best unit-farming recipe in the game and it hasn't changed in years.
 
 **1x Chlorine + 2x Oxygen → 6x Chlorine**
 
-Every cycle multiplies your Chlorine by 6 (net +5 after replacing your input). Feed the output back in and keep going. A stack of 9,999 Chlorine sells for a few million units at any Galactic Trade Terminal.
+Every cycle multiplies your Chlorine by 6 (net +5 after replacing your input). Feed the output back in and keep going. A stack of 9,999 Chlorine sells for a few million units at any Galactic Trade Terminal. Other money methods sit in [how to make units fast](/blog/how-to-make-units-fast-no-mans-sky/).
 
 To start the loop you just need a small amount of Chlorine. You can buy it from pilots at space stations or refine it from Salt:
 

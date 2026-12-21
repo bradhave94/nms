@@ -1,8 +1,8 @@
 ---
-title: "How to Make Units Fast in No Man's Sky"
-description: "The best ways to earn units in No Man's Sky, from the Chlorine loop to Activated Indium farms and ship scrapping. Exact methods with numbers."
+title: "How to Make Units Fast in No Man's Sky: Best Unit Farms"
+description: "How to make units fast in No Man's Sky: the Chlorine loop, Activated Indium farms, Nav Data charts, ship scrapping runs, and Stasis Device crafts."
 pubDate: 2025-05-20
-updatedDate: 2026-10-19
+updatedDate: 2026-12-21
 category: "blog"
 tags:
   - units
@@ -14,13 +14,19 @@ heroImage: "/images/blog/make-units-fast.webp"
 featured: false
 relatedLinks:
   - label: "All refiner recipes"
-    href: "/refining"
+    href: "/refining/"
+  - label: "Best refiner recipes"
+    href: "/blog/best-no-mans-sky-refiner-recipes/"
+  - label: "Trading routes"
+    href: "/trading/"
+  - label: "How to craft a Fusion Ignitor"
+    href: "/blog/how-to-craft-fusion-ignitor-no-mans-sky/"
   - label: "Raw materials"
-    href: "/raw"
+    href: "/raw/"
   - label: "Crafting calculator"
-    href: "/calculator"
+    href: "/calculator/"
   - label: "Technology upgrades"
-    href: "/technology"
+    href: "/technology/"
 faqs:
   - question: "What is the fastest way to make units in No Man's Sky?"
     answer: "The Chlorine expansion loop is the fastest low-setup method: 1 Chlorine + 2 Oxygen refines into 6 Chlorine. Run it repeatedly and sell the stacks for millions per hour. For passive income, an Activated Indium farm on a blue star planet can produce hundreds of millions per day."
@@ -124,11 +130,11 @@ The hourly yield depends on the planet, but you don't need any resources to star
 
 Stasis Devices are tied with the Fusion Ignitor as the most valuable craftable item in the game, at 15.6M units each. The recipe chain needs gas farming, plant farming, and several refining steps. Once your base can keep up, nothing else comes close for unit income.
 
-The full chain is in the [Stasis Device guide](/blog/how-to-craft-stasis-device-no-mans-sky). I'd get Activated Indium going first, though. Stasis Devices only pay off once the supply lines that feed them are already built.
+The full chain is in the [Stasis Device guide](/blog/how-to-craft-stasis-device-no-mans-sky/). I'd get Activated Indium going first, though. Stasis Devices only pay off once the supply lines that feed them are already built. Fusion Ignitors sell for the same 15.6M; the [Fusion Ignitor guide](/blog/how-to-craft-fusion-ignitor-no-mans-sky/) has that recipe tree.
 
 ## Where to sell
 
-Sell to traveling ship captains (the NPCs that land at space stations) rather than the station's trade terminal. Captains pay full price without crashing the local economy. If you sell bulk amounts to a trade terminal, that resource's price drops in that system and you'll get less for subsequent stacks.
+Sell to traveling ship captains (the NPCs that land at space stations) rather than the station's trade terminal. Captains pay full price without crashing the local economy. If you sell bulk amounts to a trade terminal, that resource's price drops in that system and you'll get less for subsequent stacks. For economy buy and sell loops, see the [trading routes](/trading/) chart.
 
 For the full recipe list covering the Chlorine loop and other multiplication recipes, check the [refining page](/refining).
 
