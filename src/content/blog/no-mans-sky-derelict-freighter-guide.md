@@ -1,8 +1,8 @@
 ---
-title: "No Man's Sky Derelict Freighter Guide: Find and Loot One"
-description: "How to find a derelict freighter in No Man's Sky, survive the inside, unlock all three terminals and pick the best Engineering Control reward."
+title: "Derelict Freighter NMS: How to Find, Loot & Best Rewards"
+description: "How to find and loot a derelict freighter in NMS with an Emergency Signal Scanner, unlock all 3 terminals, and pick the best Engineering Control reward."
 pubDate: 2026-09-13
-updatedDate: 2026-10-24
+updatedDate: 2026-12-21
 heroImage: "/images/blog/no-mans-sky-derelict-freighter-guide.webp"
 category: "blog"
 tags: ["derelict freighter", "freighters", "salvage", "nanites", "guides"]

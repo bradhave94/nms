@@ -20,8 +20,8 @@ const uniform = list.every((economy) =>
 		'MinBuyingPriceMultiplierSurge', 'MaxBuyingPriceMultiplierSurge'] as const).every((key) => economy[key] === first[key]),
 );
 
-const title = withSiteTitle("Trading Routes and Economy Prices in No Man's Sky");
-const description = "What each No Man's Sky economy type sells and needs, the trade loops that link them, how much more a system pays for goods it needs, and the trade goods.";
+const title = withSiteTitle("NMS Trade Routes, Economy Chart & Trade Loops");
+const description = "NMS trade routes and economy chart for all 7 economy types: what each one buys and sells, both trade loops, and 180-280% surge pay for needed goods.";
 const breadcrumbs = [{ name: 'Home', href: '/' }, { name: 'Trading' }];
 
 const siteOrigin = getSiteOrigin(Astro.site, Astro.url);
@@ -46,6 +46,7 @@ const structuredData = buildCollectionStructuredData({
 				<h1 class="cr-title">Trading</h1>
 				<p class="cr-lead">
 					Every system's economy sells one kind of trade good and needs another. Buy where a good is sold, then sell it where it's needed.
+					For other ways to earn units, see <a class="link" href="/blog/how-to-make-units-fast-no-mans-sky/">how to make units fast</a>.
 				</p>
 			</div>
 		</header>

@@ -1,8 +1,8 @@
 ---
-title: "Industrial Waste NMS: Find Waste Processing Plants"
-description: "Industrial waste in No Man's Sky sits on planets that already have salvageable scrap, in small piles and large heaps. Haul it to a Waste Processing Plant."
+title: "NMS Industrial Waste & Salvage: Waste Processing Plants"
+description: "NMS industrial waste and salvage on scrap worlds: scan heaps with the Colossus Exocraft Radar, then sort volatile loads at Waste Processing Plants."
 pubDate: 2026-08-25
-updatedDate: 2026-08-25
+updatedDate: 2026-12-21
 heroImage: "/images/blog/nms-waste-processing-guide.webp"
 category: "blog"
 tags:

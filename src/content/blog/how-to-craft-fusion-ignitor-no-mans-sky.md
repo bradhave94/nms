@@ -1,8 +1,8 @@
 ---
-title: "How to Craft a Fusion Ignitor in No Man's Sky"
-description: "Full Fusion Ignitor crafting guide: every ingredient, every sub-recipe, and which farms you actually need. Sells for 15.6M units."
+title: "Fusion Ignitor NMS: Full Recipe Tree & Farm Guide"
+description: "Fusion Ignitor (also Igniter) NMS recipe tree: Portable Reactor, Quantum Processor, Geodesite, and the gas, plant and mining farms the craft requires."
 pubDate: 2025-02-18
-updatedDate: 2025-02-18
+updatedDate: 2026-12-21
 category: "blog"
 tags:
   - crafting
@@ -13,11 +13,19 @@ heroImage: "/images/blog/craft-fusion-ignitor.webp"
 featured: false
 relatedLinks:
   - label: "Browse craftable products"
-    href: "/products"
+    href: "/products/"
   - label: "Crafting calculator"
-    href: "/calculator"
+    href: "/calculator/"
   - label: "All refiner recipes"
-    href: "/refining"
+    href: "/refining/"
+  - label: "Fusion Ignitor vs Stasis Device"
+    href: "/blog/fusion-ignitor-vs-stasis-device-no-mans-sky/"
+  - label: "How to craft a Stasis Device"
+    href: "/blog/how-to-craft-stasis-device-no-mans-sky/"
+  - label: "How to get Nitrogen, Sulphurine and Radon"
+    href: "/blog/how-to-get-nitrogen-sulphurine-radon-no-mans-sky/"
+  - label: "How to make units fast"
+    href: "/blog/how-to-make-units-fast-no-mans-sky/"
 faqs:
   - question: "What do I need to craft a Fusion Ignitor in No Man's Sky?"
     answer: "A Fusion Ignitor requires 1x Portable Reactor, 1x Quantum Processor, and 1x Geodesite. Each of those has its own sub-recipe chain. The full build needs gas farming (Sulphurine, Radon, Nitrogen), plant farming (Fungal Mould, Cactus Flesh, Solanium, Star Bulb, Frost Crystal), and planet minerals (Pyrite, Ammonia, Uranium)."
@@ -29,7 +37,7 @@ faqs:
     answer: "Geodesite requires 1x Dirty Bronze (50 Pyrite + 100 Pure Ferrite), 1x Herox (50 Ammonia + 50 Ionised Cobalt), and 1x Lemmium (50 Uranium + 100 Pure Ferrite)."
 ---
 
-The Fusion Ignitor sells for 15,600,000 units, which puts it near the top of the craftable items in No Man's Sky. The recipe chain is long. It gets a lot less scary once you know which farms to build, so below is every ingredient broken down to base materials.
+The Fusion Ignitor sells for 15,600,000 units, which puts it near the top of the craftable items in No Man's Sky. The recipe chain is long. It gets a lot less scary once you know which farms to build, so below is every ingredient broken down to base materials. For how it compares with the other 15.6M craft, see [Fusion Ignitor vs Stasis Device](/blog/fusion-ignitor-vs-stasis-device-no-mans-sky/).
 
 ## The full recipe tree
 
@@ -94,7 +102,7 @@ Here's the full list of base materials for one Fusion Ignitor, grouped by source
 | Nitrogen | 500x+ |
 | Condensed Carbon | 300x+ |
 
-Run Gas Extractors on planets that produce Sulphurine (hot/volcanic), Radon (radioactive), and Nitrogen (frozen). You'll need all three. Power with Electromagnetic Generators to avoid fuel upkeep.
+Run Gas Extractors on planets that produce Sulphurine (hot/volcanic), Radon (radioactive), and Nitrogen (frozen). You'll need all three. Power with Electromagnetic Generators to avoid fuel upkeep. Harvest and refiner swaps for those gases are in [how to get Nitrogen, Sulphurine and Radon](/blog/how-to-get-nitrogen-sulphurine-radon-no-mans-sky/).
 
 ### Plant farm (Biodomes or Hydroponics)
 | Plant | Total needed | Native planet |

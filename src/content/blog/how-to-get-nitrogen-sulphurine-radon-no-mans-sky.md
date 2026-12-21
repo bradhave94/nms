@@ -1,8 +1,8 @@
 ---
-title: "How to Get Nitrogen, Sulphurine and Radon in No Man's Sky"
-description: "How to get Nitrogen in No Man's Sky, plus Sulphurine and Radon: which planets have each gas, Atmosphere Harvesters, refiner swaps and what they're for."
+title: "How to Get Nitrogen in No Man's Sky (+ Sulphurine & Radon)"
+description: "How to get Nitrogen in No Man's Sky, plus Sulphurine and Radon: Atmosphere Harvesters, Gas Extractors, matching planet types, and refiner gas swaps."
 pubDate: 2026-11-09
-updatedDate: 2026-11-09
+updatedDate: 2026-12-21
 heroImage: "/images/blog/how-to-get-nitrogen-sulphurine-radon-no-mans-sky.webp"
 category: "blog"
 tags: ["nitrogen", "sulphurine", "radon", "resources", "refiner", "guides"]
