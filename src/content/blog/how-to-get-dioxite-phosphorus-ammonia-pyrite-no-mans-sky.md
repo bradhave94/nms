@@ -42,7 +42,7 @@ All six are uncommon, and all six have a base value of 62 Units. You don't farm 
 |---|---|---|---|---|
 | [Dioxite](/raw/COLD1/) | CO2 | Frozen | [Grantine](/products/ALLOY6/) | [Life Support](/technology/ENERGY/) |
 | [Phosphorus](/raw/HOT1/) | P | Scorched | [Magno-gold](/products/ALLOY5/) | [Mining Beam](/technology/LASER/) |
-| [Ammonia](/raw/TOXIC1/) | NH3 | Toxic | [Herox](/products/ALLOY3/) | Toxic protection upgrades (Fandom) |
+| [Ammonia](/raw/TOXIC1/) | NH3 | Toxic | [Herox](/products/ALLOY3/) | None listed |
 | [Pyrite](/raw/DUSTY1/) | Py | Desert | [Dirty Bronze](/products/ALLOY2/) | [Pulse Engine](/technology/SHIPJUMP1/) |
 | [Paraffinium](/raw/LUSH1/) | Pf | Tropical (lush) | [Aronium](/products/ALLOY1/) | None listed |
 | [Uranium](/raw/RADIO1/) | U | Radioactive | [Lemmium](/products/ALLOY4/) | [Launch Thruster](/technology/LAUNCHER/) |
@@ -55,7 +55,7 @@ All six come with the same in-game instructions. The guide for each one says to 
 
 - **Find the deposits.** Locate the large deposits with the Analysis Visor and mine them with the Terrain Manipulator.
 - **Scan common rocks.** The pin text says common ferrite rocks may yield the mineral after you inspect them with the Analysis Visor.
-- **Set up an extractor.** The [Mineral Extractor](/technology/U_EXTRACTOR_S/) description says you find a site with the [Survey Device](/upgrades/UT_SURVEY/) upgrade for the Analysis Visor. The Fandom wiki lists hotspots for these minerals on their matching biomes.
+- **Set up an extractor.** The [Mineral Extractor](/technology/U_EXTRACTOR_S/) description says you find a site with the [Survey Device](/upgrades/UT_SURVEY/) upgrade for the Analysis Visor. The Fandom wiki lists hotspots for these minerals on their matching biomes, and says some Galactic Trade Terminals stock them.
 
 If the planet you need isn't nearby, refine the mineral instead. Every recipe below comes from the site's [refining data](/refining/).
 
@@ -63,7 +63,7 @@ If the planet you need isn't nearby, refine the mineral instead. Every recipe be
 
 Dioxite is the frozen-planet mineral.
 
-**Where:** frozen planets, in large deposits or from common ferrite rocks scanned with the Analysis Visor. The Fandom wiki also lists Dioxite from some [Galactic Trade Terminals](/technology/BUILDTERMINAL/) and from dismantling a cold Thermal Protection upgrade.
+**Where:** frozen planets, in large deposits or from common ferrite rocks scanned with the Analysis Visor. The Fandom wiki also lists Dioxite from some Galactic Trade Terminals and from dismantling a cold Thermal Protection upgrade.
 
 **Refine it:**
 
@@ -93,7 +93,7 @@ Full recipe list: [Dioxite item page](/raw/COLD1/).
 
 Phosphorus is the scorched-planet mineral.
 
-**Where:** scorched planets, same deposit and visor routine as Dioxite. The Fandom wiki also lists it from some trade terminals.
+**Where:** scorched planets, same deposit and visor routine as Dioxite.
 
 **Refine it:**
 
@@ -125,7 +125,7 @@ Full recipe list: [Phosphorus item page](/raw/HOT1/).
 
 Ammonia is the toxic-planet mineral.
 
-**Where:** toxic planets. The Fandom wiki also lists it from some trade terminals.
+**Where:** toxic planets.
 
 **Refine it:**
 
@@ -142,15 +142,13 @@ Ammonia is the toxic-planet mineral.
 - [Toxin Suppressor](/technology/UT_TOX/): 150 Ammonia, 60 Silver, 75 Copper.
 - [Fungal Cluster](/products/TOXICPLANT/): 25 Ammonia + 50 Fungal Mould.
 
-The Toxin Suppressor's description says it is charged by mineral extracts found in toxic environments, and the Fandom wiki names Ammonia as that charge.
-
 Full recipe list: [Ammonia item page](/raw/TOXIC1/).
 
 ## How to get Pyrite
 
 Pyrite is the desert-planet mineral.
 
-**Where:** desert planets. The Fandom wiki also lists it from some trade terminals.
+**Where:** desert planets.
 
 **Refine it:**
 
